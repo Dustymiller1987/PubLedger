@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f5f1">
+    <title>Log in | Taproom Ledger</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="/src/ui/login.ts"></script>
+  </head>
+  <body class="marketing-page login-page">
+    <header class="marketing-header">
+      <a class="brand" href="index.html" aria-label="Taproom Ledger home">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span class="brand-copy"><strong>taproom</strong><small>ledger</small></span>
+      </a>
+      <a class="text-link" href="index.html">← Back to home</a>
+    </header>
+
+    <main class="login-main">
+      <section class="login-card" aria-labelledby="login-title">
+        <span class="login-mark" aria-hidden="true">T</span>
+        <span class="eyebrow">Welcome back</span>
+        <h1 id="login-title">Log in to your workspace</h1>
+        <p class="login-intro">Sign in with an account already provisioned for your pub’s trial workspace.</p>
+        <form class="login-form" id="login-form">
+          <label class="form-label">Email
+            <input class="form-field" name="email" type="email" autocomplete="username" required>
+          </label>
+          <label class="form-label">Password
+            <input class="form-field" name="password" type="password" autocomplete="current-password" required>
+          </label>
+          <button class="primary-button login-submit" type="submit">Log in <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="login-status" id="login-status" role="status" aria-live="polite">Supabase sign-in is available after project configuration.</p>
+        <p class="login-hmrc-note">This preview is for workflow feedback alongside your existing HMRC-approved tool, using fictional or anonymised data only. It is not secure, does not calculate payroll or file with HMRC, and is not approved for operational use. A trial does not guarantee future HMRC recognition.</p>
+        <a class="login-back-link" href="signup.html">Create a company account</a>
+        <a class="login-back-link" href="employee-portal.html">Employee portal sign-in</a>
+        <a class="login-back-link" href="demo.html">Explore the public demo</a>
+        <a class="login-back-link" href="index.html">Return to Taproom Ledger home</a>
+      </section>
+    </main>
+
+    <footer class="marketing-footer"><span>Taproom Ledger <span class="footer-divider">·</span> Product preview</span><span>Not accounting, tax or payroll advice</span></footer>
+  </body>
+</html>

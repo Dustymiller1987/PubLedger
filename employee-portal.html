@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f5f1">
+    <meta name="description" content="Secure employee portal for rota, recorded hours and payslip information.">
+    <title>Employee portal | Taproom Ledger</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="/src/ui/employee-portal.ts"></script>
+  </head>
+  <body class="marketing-page">
+    <header class="marketing-header">
+      <a class="brand" href="index.html" aria-label="Taproom Ledger home">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span class="brand-copy"><strong>taproom</strong><small>ledger</small></span>
+      </a>
+      <nav class="marketing-nav" aria-label="Portal navigation">
+        <a class="text-link" href="index.html">Home</a>
+        <button class="secondary-button" id="portal-sign-out" type="button" hidden>Sign out</button>
+      </nav>
+    </header>
+
+    <main class="portal-main">
+      <section id="portal-auth" class="portal-auth">
+        <div class="portal-heading">
+          <span class="eyebrow">Employee portal</span>
+          <h1>Your work details,<br><span>wherever you are.</span></h1>
+          <p>Sign in to see published payslips, recorded hours and upcoming shifts. Your manager must first add your work email to the company portal.</p>
+        </div>
+        <section class="portal-panel">
+          <form id="portal-login-form" class="portal-form">
+            <h2>Sign in</h2>
+            <label class="form-label">Work email
+              <input class="form-field" name="email" type="email" autocomplete="username" required>
+            </label>
+            <label class="form-label">Password
+              <input class="form-field" name="password" type="password" autocomplete="current-password" minlength="8" required>
+            </label>
+            <button class="primary-button" type="submit">Sign in</button>
+          </form>
+          <form id="portal-signup-form" class="portal-form">
+            <h2>First time here?</h2>
+            <p class="trial-help">Create an account with the same verified email your manager has on file.</p>
+            <label class="form-label">Work email
+              <input class="form-field" name="email" type="email" autocomplete="email" required>
+            </label>
+            <label class="form-label">Create password
+              <input class="form-field" name="password" type="password" autocomplete="new-password" minlength="8" required>
+            </label>
+            <button class="secondary-button" type="submit">Create employee account</button>
+          </form>
+        </section>
+      </section>
+
+      <p id="portal-status" class="trial-status" role="status" aria-live="polite"></p>
+      <section id="portal-app" hidden>
+        <div class="portal-heading">
+          <span class="eyebrow">Employee portal</span>
+          <h1>Hello, <span id="portal-employee-name">there</span></h1>
+          <p id="portal-employee-detail">Your shifts, hours and published payslips.</p>
+        </div>
+        <section id="portal-manager" class="portal-manager" hidden>
+          <div class="portal-heading-small">
+            <span class="eyebrow">Manager tools</span>
+            <h2>Publish team information</h2>
+            <p>Add employee records with their work email. Employees can create accounts using that verified email to access their own information.</p>
+          </div>
+          <label class="form-label" id="portal-pub-label" hidden>Company
+            <select class="form-field" id="portal-pub-select"></select>
+          </label>
+          <div class="portal-admin-grid">
+            <form id="portal-employee-form" class="portal-form portal-panel">
+              <h3>Add employee</h3>
+              <label class="form-label">Full name<input class="form-field" name="fullName" maxlength="160" required></label>
+              <label class="form-label">Work email<input class="form-field" name="workEmail" type="email" maxlength="254" required></label>
+              <label class="form-label">Job title<input class="form-field" name="jobTitle" maxlength="120"></label>
+              <label class="form-label">Employee reference<input class="form-field" name="employeeReference" maxlength="80"></label>
+              <button class="primary-button" type="submit">Add employee</button>
+            </form>
+            <form id="portal-shift-form" class="portal-form portal-panel">
+              <h3>Publish shift / record hours</h3>
+              <label class="form-label">Employee<select class="form-field" name="employeeId" required></select></label>
+              <label class="form-label">Shift date<input class="form-field" name="shiftDate" type="date" required></label>
+              <div class="trial-form-row">
+                <label class="form-label">Start<input class="form-field" name="startsAt" type="time" required></label>
+                <label class="form-label">Finish<input class="form-field" name="endsAt" type="time" required></label>
+              </div>
+              <div class="trial-form-row">
+                <label class="form-label">Unpaid break (minutes)<input class="form-field" name="breakMinutes" type="number" min="0" max="720" step="1" value="0" required></label>
+                <label class="form-label">Hours actually worked<input class="form-field" name="actualHours" type="number" min="0" max="24" step="0.25" placeholder="Leave blank until worked"></label>
+              </div>
+              <button class="primary-button" type="submit">Publish shift</button>
+            </form>
+            <form id="portal-payslip-form" class="portal-form portal-panel">
+              <h3>Publish payslip summary</h3>
+              <p class="trial-help">Enter figures from the approved payroll run. This publishes a secure online summary, not an HMRC submission or PDF.</p>
+              <label class="form-label">Employee<select class="form-field" name="employeeId" required></select></label>
+              <div class="trial-form-row">
+                <label class="form-label">Period start<input class="form-field" name="periodStart" type="date" required></label>
+                <label class="form-label">Period end<input class="form-field" name="periodEnd" type="date" required></label>
+              </div>
+              <label class="form-label">Pay date<input class="form-field" name="payDate" type="date" required></label>
+              <label class="form-label">Gross pay (£)<input class="form-field" name="gross" type="number" min="0" max="9999999" step="0.01" required></label>
+              <div class="trial-form-row">
+                <label class="form-label">PAYE tax (£)<input class="form-field" name="tax" type="number" min="0" max="9999999" step="0.01" value="0" required></label>
+                <label class="form-label">National Insurance (£)<input class="form-field" name="ni" type="number" min="0" max="9999999" step="0.01" value="0" required></label>
+              </div>
+              <div class="trial-form-row">
+                <label class="form-label">Pension (£)<input class="form-field" name="pension" type="number" min="0" max="9999999" step="0.01" value="0" required></label>
+                <label class="form-label">Other deductions (£)<input class="form-field" name="other" type="number" min="0" max="9999999" step="0.01" value="0" required></label>
+              </div>
+              <button class="primary-button" type="submit">Publish payslip</button>
+            </form>
+          </div>
+        </section>
+        <section class="portal-summary-grid" aria-label="Hours summary">
+          <article class="portal-summary"><span>Recorded hours · last 4 weeks</span><strong id="portal-hours-total">0.00</strong></article>
+          <article class="portal-summary"><span>Upcoming shifts</span><strong id="portal-upcoming-count">0</strong></article>
+          <article class="portal-summary"><span>Published payslips</span><strong id="portal-payslip-count">0</strong></article>
+        </section>
+        <div class="portal-content-grid">
+          <section class="portal-panel" aria-labelledby="portal-rota-heading">
+            <h2 id="portal-rota-heading">Upcoming rota</h2>
+            <div id="portal-rota-list" class="portal-list"></div>
+          </section>
+          <section class="portal-panel" aria-labelledby="portal-hours-heading">
+            <h2 id="portal-hours-heading">Hours worked</h2>
+            <p class="trial-help">Only hours recorded by your manager are included.</p>
+            <div id="portal-hours-list" class="portal-list"></div>
+          </section>
+        </div>
+        <section class="portal-panel">
+          <h2>My payslips</h2>
+          <div id="portal-payslip-list" class="portal-list"></div>
+        </section>
+        <section id="portal-manager-employees-panel" class="portal-panel" hidden>
+          <h2>Team</h2>
+          <div id="portal-manager-employees" class="portal-list"></div>
+        </section>
+      </section>
+    </main>
+    <footer class="marketing-footer"><span>Taproom Ledger · Employee portal</span><span>Keep your account password private</span></footer>
+  </body>
+</html>

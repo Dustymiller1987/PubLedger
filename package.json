@@ -1,0 +1,21 @@
+{
+  "name": "taproom-ledger-demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm run typecheck && vite build",
+    "build:types": "tsc --project tsconfig.build.json",
+    "dev": "vite --host 127.0.0.1",
+    "preview": "vite preview --host 127.0.0.1",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit && tsc --project tsconfig.edge.json"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.120.0"
+  }
+}

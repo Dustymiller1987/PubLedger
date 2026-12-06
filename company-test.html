@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f5f1">
+    <meta name="description" content="A local, anonymised test workspace for Taproom Ledger workflow feedback.">
+    <title>Company Test Workspace | Taproom Ledger</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="/src/ui/company-test.ts"></script>
+  </head>
+  <body class="marketing-page">
+    <header class="marketing-header">
+      <a class="brand" href="index.html" aria-label="Taproom Ledger home">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span class="brand-copy"><strong>taproom</strong><small>ledger</small></span>
+      </a>
+      <nav class="marketing-nav" aria-label="Main navigation">
+        <a class="text-link" href="company-settings.html">Company details &amp; designs</a>
+        <a class="text-link" href="index.html">Home</a>
+        <a class="primary-button" href="demo.html">Full demo</a>
+      </nav>
+    </header>
+
+    <main class="trial-main" id="trial-app" hidden>
+      <section class="trial-heading">
+        <span class="eyebrow">Company feedback workspace</span>
+        <h1>Try the workflow.<br><span>Compare the totals.</span></h1>
+        <p>Enter a coded test entry here, enter its fictional equivalent in your current tool, then compare the values and leave structured feedback.</p>
+      </section>
+
+      <section class="trial-session" aria-label="Workspace access">
+        <label class="form-label" id="pub-choice-label" hidden>Pub workspace
+          <select class="form-field" id="pub-choice"></select>
+        </label>
+        <span id="workspace-identity">Local preview — data stays in this browser.</span>
+        <button class="secondary-button" id="sign-out" type="button" hidden>Sign out</button>
+      </section>
+      <p class="trial-status" id="trial-status" role="status" aria-live="polite"></p>
+
+      <section class="trial-safety-notice" aria-label="Important test data guidance">
+        <span class="approval-icon" aria-hidden="true">!</span>
+        <div>
+          <strong>Test data only — do not enter live company or personal information</strong>
+          <p>Use invented values and anonymous reference codes. Supabase mode requires an account and uses pub-scoped database policies; local preview data stays in this browser. Keep the approved tool as the sole official record. This page does not submit to HMRC.</p>
+        </div>
+      </section>
+
+      <section class="trial-instructions" aria-labelledby="trial-steps-title">
+        <h2 id="trial-steps-title">How to run a comparison</h2>
+        <ol>
+          <li>Create a fictional test entry here using a coded reference, date, category and amount.</li>
+          <li>Enter the same test case in the existing tool’s test process, not its official live records.</li>
+          <li>Enter that tool’s displayed amount in the comparison field, then review the difference.</li>
+          <li>Record workflow feedback and export the anonymised results for discussion.</li>
+        </ol>
+      </section>
+
+      <section class="trial-panel trial-reconciliation" aria-labelledby="payroll-compare-heading">
+        <div class="trial-panel-heading"><div><span class="eyebrow">Payroll shadow comparison</span><h2 id="payroll-compare-heading">Compare payroll CSV exports</h2></div></div>
+        <p class="trial-help">Import the anonymised approved-tool CSV and this app’s shadow payroll CSV. Files are parsed in memory and are not saved. Use the same employee reference and pay-period end in both exports.</p>
+        <div class="trial-form-row trial-import-row">
+          <label class="form-label">Approved-tool payroll CSV
+            <input class="form-field" id="payroll-source-csv" type="file" accept=".csv,text/csv">
+          </label>
+          <label class="form-label">Shadow payroll CSV
+            <input class="form-field" id="payroll-shadow-csv" type="file" accept=".csv,text/csv">
+          </label>
+        </div>
+        <button class="secondary-button trial-submit" id="run-payroll-reconciliation" type="button">Compare payroll figures</button>
+        <div class="trial-report" id="payroll-report" aria-live="polite"></div>
+      </section>
+
+      <section class="trial-panel trial-reconciliation" aria-labelledby="vat-calc-heading">
+        <div class="trial-panel-heading"><div><span class="eyebrow">Standard VAT shadow calculator</span><h2 id="vat-calc-heading">Build and compare a VAT return</h2></div></div>
+        <p class="trial-help">Experimental standard VAT treatment only. Enter anonymised transactions, then import the approved-tool VAT return CSV to compare Boxes 1–9. Special VAT schemes and some transaction treatments are not implemented.</p>
+        <form id="vat-transaction-form" class="trial-form">
+          <div class="trial-form-row">
+            <label class="form-label">Transaction reference
+              <input class="form-field" name="transactionId" maxlength="80" required placeholder="e.g. VAT-TEST-01">
+            </label>
+            <label class="form-label">Tax-point date
+              <input class="form-field" name="taxPointDate" type="date" required>
+            </label>
+          </div>
+          <div class="trial-form-row">
+            <label class="form-label">Treatment
+              <select class="form-field" name="kind" required>
+                <option value="sale">Sale</option><option value="purchase">Purchase</option><option value="eu-acquisition">Qualifying EU acquisition (NI goods)</option><option value="eu-dispatch">Qualifying EU dispatch (NI goods)</option><option value="outside-scope">Outside-scope transaction</option>
+              </select>
+            </label>
+            <label class="form-label">Amount (£)
+              <input class="form-field" name="amount" type="number" min="-9999999" max="9999999" step="0.01" required>
+            </label>
+          </div>
+          <div class="trial-form-row">
+            <label class="form-label">Amount entered as
+              <select class="form-field" name="amountBasis"><option value="gross">Gross (VAT inclusive)</option><option value="net">Net (VAT exclusive)</option></select>
+            </label>
+            <label class="form-label">VAT rate (%)
+              <input class="form-field" name="vatRate" type="number" min="0" max="100" step="0.01" value="20" required>
+            </label>
+          </div>
+          <label class="form-label" id="vat-recoverability-label" hidden>Recoverable input VAT (%)
+            <input class="form-field" name="recoverableVat" type="number" min="0" max="100" step="0.01" value="100">
+          </label>
+          <label class="form-label" id="outside-scope-box-label" hidden>Outside-scope return treatment
+            <select class="form-field" name="outsideScopeBox">
+              <option value="">Choose how this transaction is reported</option>
+              <option value="box6">Include value in Box 6 (other outputs)</option>
+              <option value="box7">Include value in Box 7 (other inputs)</option>
+              <option value="exclude">Exclude (not a reportable supply or purchase)</option>
+            </select>
+          </label>
+          <button class="secondary-button trial-submit" type="submit">Add VAT transaction</button>
+        </form>
+        <div class="table-wrap">
+          <table class="data-table trial-table">
+            <thead><tr><th>Date</th><th>Reference</th><th>Treatment</th><th>Amount</th><th>VAT rate</th><th></th></tr></thead>
+            <tbody id="vat-transaction-rows"><tr><td colspan="6" class="trial-empty">No VAT inputs yet.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="trial-form-row trial-vat-period">
+          <label class="form-label">VAT period start
+            <input class="form-field" id="vat-period-start" type="date" required>
+          </label>
+          <label class="form-label">VAT period end
+            <input class="form-field" id="vat-period-end" type="date" required>
+          </label>
+          <label class="form-label">Approved-tool VAT CSV
+            <input class="form-field" id="vat-source-csv" type="file" accept=".csv,text/csv">
+          </label>
+        </div>
+        <button class="secondary-button trial-submit" id="run-vat-reconciliation" type="button">Calculate and compare Boxes 1–9</button>
+        <div class="trial-report" id="vat-report" aria-live="polite"></div>
+      </section>
+
+      <section class="trial-panel trial-reconciliation" aria-labelledby="hmrc-sandbox-heading">
+        <div class="trial-panel-heading"><div><span class="eyebrow">Integration readiness</span><h2 id="hmrc-sandbox-heading">HMRC sandbox authorisation</h2></div></div>
+        <p class="trial-help">Connect only to HMRC’s test environment. This stores encrypted OAuth credentials for the selected pub; it does not fetch obligations, submit returns, run payroll, or contact production HMRC.</p>
+        <div class="trial-result-actions">
+          <button class="secondary-button" id="hmrc-vat-connect" type="button" hidden>Connect VAT sandbox</button>
+          <button class="secondary-button" id="hmrc-paye-connect" type="button" hidden>Connect PAYE sandbox</button>
+        </div>
+      </section>
+
+      <section class="trial-metrics" aria-label="Test totals">
+        <article class="trial-metric"><span>Test entries</span><strong id="entry-count">0</strong></article>
+        <article class="trial-metric"><span>Compared workspace total</span><strong id="workspace-total">£0.00</strong></article>
+        <article class="trial-metric"><span>Other tool total</span><strong id="approved-total">£0.00</strong></article>
+        <article class="trial-metric"><span>Difference (workspace − other tool)</span><strong id="total-difference">—</strong></article>
+      </section>
+
+      <div class="trial-workspace-grid">
+        <section class="trial-panel" aria-labelledby="entry-heading">
+          <div class="trial-panel-heading">
+            <div><span class="eyebrow">Step 1</span><h2 id="entry-heading">Add a coded test entry</h2></div>
+          </div>
+          <p class="trial-help">Use a made-up reference such as TEST-01. Don’t include staff, customer or supplier names.</p>
+          <form id="trial-entry-form" class="trial-form">
+            <label class="form-label">Test reference
+              <input class="form-field" name="reference" maxlength="24" pattern="[A-Za-z0-9][A-Za-z0-9_\-]{0,23}" required placeholder="e.g. TEST-01" title="Use 1–24 letters, numbers, hyphens or underscores; start with a letter or number.">
+            </label>
+            <div class="trial-form-row">
+              <label class="form-label">Entry date
+                <input class="form-field" name="date" type="date" required>
+              </label>
+              <label class="form-label">Category
+                <select class="form-field" name="category" required>
+                  <option value="Bar sales">Bar sales</option><option value="Food sales">Food sales</option><option value="Stock">Stock</option><option value="Utilities">Utilities</option><option value="Supplies">Supplies</option><option value="Other">Other</option>
+                </select>
+              </label>
+            </div>
+            <div class="trial-form-row">
+              <label class="form-label">Entry type
+                <select class="form-field" name="type"><option value="income">Income</option><option value="expense">Expense</option></select>
+              </label>
+              <label class="form-label">Payment method
+                <select class="form-field" name="paymentMethod"><option value="Cash">Cash</option><option value="Card">Card</option><option value="Bank transfer">Bank transfer</option><option value="Other">Other</option></select>
+              </label>
+            </div>
+            <div class="trial-form-row">
+              <label class="form-label">Workspace amount (£)
+                <input class="form-field" name="workspaceAmount" type="number" min="0.01" max="9999999" step="0.01" required placeholder="0.00">
+              </label>
+              <label class="form-label">Other tool amount (£)
+                <input class="form-field" name="otherToolAmount" type="number" min="0" max="9999999" step="0.01" placeholder="Optional">
+              </label>
+            </div>
+            <p class="trial-help">The other tool amount is typed in by you; there is no connection or automatic comparison.</p>
+            <button class="primary-button trial-submit" type="submit">Add test entry</button>
+          </form>
+        </section>
+
+        <section class="trial-panel" aria-labelledby="feedback-heading">
+          <div class="trial-panel-heading">
+            <div><span class="eyebrow">Step 2</span><h2 id="feedback-heading">Record workflow feedback</h2></div>
+          </div>
+          <p class="trial-help">Capture how the task felt to complete. Feedback is saved with the selected pub workspace when connected, or in this browser’s local preview.</p>
+          <form id="trial-feedback-form" class="trial-form">
+            <label class="form-label">Area tested
+              <select class="form-field" name="area">
+                <option>Navigation</option><option>Cash entry</option><option>Card entry</option><option>Categories</option><option>Comparing totals</option><option>Other workflow</option>
+              </select>
+            </label>
+            <label class="form-label">Outcome
+              <select class="form-field" name="outcome">
+                <option>Worked as expected</option><option>Was confusing</option><option>Missing a step</option><option>Something went wrong</option>
+              </select>
+            </label>
+            <label class="form-label">Ease of use
+              <select class="form-field" name="ease">
+                <option value="5">5 — Very easy</option><option value="4">4 — Easy</option><option value="3">3 — Neither easy nor difficult</option><option value="2">2 — Difficult</option><option value="1">1 — Very difficult</option>
+              </select>
+            </label>
+            <p class="trial-help">Do not include names, account details, employee information or other identifying details.</p>
+            <button class="secondary-button trial-submit" type="submit">Save feedback</button>
+          </form>
+        </section>
+      </div>
+
+      <section class="trial-panel trial-results" aria-labelledby="results-heading">
+        <div class="trial-results-heading">
+          <div><span class="eyebrow" id="results-storage-label">Saved in this browser</span><h2 id="results-heading">Test entries</h2></div>
+          <div class="trial-result-actions">
+            <button class="secondary-button" id="export-trial" type="button">Export CSV</button>
+            <button class="secondary-button" id="reset-trial" type="button">Clear test data</button>
+          </div>
+        </div>
+        <p class="trial-help">Differences are simple subtraction only: workspace amount minus the amount you entered from the other tool.</p>
+        <div class="table-wrap">
+          <table class="data-table trial-table">
+            <thead><tr><th>Date</th><th>Reference</th><th>Category / method</th><th>Workspace (£)</th><th>Other tool (£)</th><th>Difference (£)</th></tr></thead>
+            <tbody id="trial-entry-rows"><tr><td colspan="6" class="trial-empty">No test entries yet.</td></tr></tbody>
+          </table>
+        </div>
+        <div class="trial-feedback-list">
+          <h3>Workflow feedback</h3>
+          <div id="trial-feedback-rows" aria-live="polite"><p class="trial-empty">No feedback saved yet.</p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="marketing-footer"><span>Taproom Ledger <span class="footer-divider">·</span> Company test preview</span><span>Not accounting, tax or payroll advice</span></footer>
+  </body>
+</html>

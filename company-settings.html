@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f5f1">
+    <meta name="description" content="Set up pub company details and invoice and payslip designs.">
+    <title>Company details &amp; document designs | Taproom Ledger</title>
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="/src/ui/company-settings.ts"></script>
+  </head>
+  <body class="marketing-page">
+    <header class="marketing-header">
+      <a class="brand" href="index.html" aria-label="Taproom Ledger home">
+        <span class="brand-mark" aria-hidden="true">T</span>
+        <span class="brand-copy"><strong>taproom</strong><small>ledger</small></span>
+      </a>
+      <nav class="marketing-nav" aria-label="Workspace navigation">
+        <a class="text-link" href="company-test.html">Trial workspace</a>
+        <a class="text-link" href="index.html">Home</a>
+      </nav>
+    </header>
+
+    <main class="settings-main" id="settings-app" hidden>
+      <section class="trial-heading">
+        <span class="eyebrow">Company workspace setup</span>
+        <h1>Company details &amp; document designs</h1>
+        <p>Save your company details, choose invoice and payslip styles, and preview how they could look. Catering invoices are optional.</p>
+      </section>
+
+      <section class="trial-session" aria-label="Workspace access">
+        <label class="form-label" id="settings-pub-choice-label" hidden>Pub workspace
+          <select class="form-field" id="settings-pub-choice"></select>
+        </label>
+        <span id="settings-workspace-identity">Checking your signed-in workspace…</span>
+        <button class="secondary-button" id="settings-sign-out" type="button" hidden>Sign out</button>
+      </section>
+      <p class="trial-status" id="settings-status" role="status" aria-live="polite"></p>
+
+      <section class="trial-safety-notice" aria-label="Prototype data guidance">
+        <span class="approval-icon" aria-hidden="true">!</span>
+        <div>
+          <strong>Prototype document designs only</strong>
+          <p>Previews use sample values and do not create an invoice or calculate a payslip. This trial is not approved for operational use. Avoid staff bank details, National Insurance numbers, live pay data, and other sensitive personal information.</p>
+        </div>
+      </section>
+
+      <div class="settings-layout">
+        <form class="settings-form" id="company-settings-form">
+          <section class="trial-panel">
+            <div class="trial-panel-heading"><div><span class="eyebrow">Company profile</span><h2>Details for your documents</h2></div></div>
+            <div class="settings-fields">
+              <label class="form-label">Legal company name
+                <input class="form-field" name="legalName" maxlength="120" required>
+              </label>
+              <label class="form-label">Trading name (optional)
+                <input class="form-field" name="tradingName" maxlength="160">
+              </label>
+              <label class="form-label">Business address
+                <textarea class="form-field" name="businessAddress" maxlength="600" rows="3"></textarea>
+              </label>
+              <div class="trial-form-row">
+                <label class="form-label">Contact email
+                  <input class="form-field" name="contactEmail" type="email" maxlength="254" autocomplete="organization">
+                </label>
+                <label class="form-label">Contact phone
+                  <input class="form-field" name="contactPhone" type="tel" maxlength="40" autocomplete="tel">
+                </label>
+              </div>
+              <label class="form-label">Website (optional)
+                <input class="form-field" name="website" type="url" maxlength="200" placeholder="https://example.co.uk">
+              </label>
+              <div class="trial-form-row">
+                <label class="form-label">VAT registration number (optional)
+                  <input class="form-field" name="vatRegistrationNumber" maxlength="32">
+                </label>
+                <label class="form-label">PAYE reference (optional)
+                  <input class="form-field" name="payeReference" maxlength="32">
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <section class="trial-panel">
+            <div class="trial-panel-heading"><div><span class="eyebrow">Invoice appearance</span><h2>Choose your invoice style</h2></div></div>
+            <div class="settings-fields">
+              <label class="form-label">Invoice design
+                <select class="form-field" name="invoiceTemplate">
+                  <option value="classic">Classic</option>
+                  <option value="modern">Modern</option>
+                </select>
+              </label>
+              <div class="trial-form-row">
+                <label class="form-label">Brand colour
+                  <input class="form-field settings-color" name="invoiceBrandColor" type="color" value="#2c6849">
+                </label>
+                <label class="form-label">Invoice number prefix
+                  <input class="form-field" name="invoicePrefix" maxlength="24" value="INV" required>
+                </label>
+              </div>
+              <label class="settings-checkbox">
+                <input name="cateringInvoicesEnabled" type="checkbox">
+                <span>Enable an optional catering-services invoice preview</span>
+              </label>
+            </div>
+          </section>
+
+          <section class="trial-panel">
+            <div class="trial-panel-heading"><div><span class="eyebrow">Payslip appearance</span><h2>Choose your payslip style</h2></div></div>
+            <div class="settings-fields">
+              <label class="form-label">Payslip design
+                <select class="form-field" name="payslipTemplate">
+                  <option value="classic">Classic</option>
+                  <option value="modern">Modern</option>
+                </select>
+              </label>
+              <label class="form-label">Brand colour
+                <input class="form-field settings-color" name="payslipBrandColor" type="color" value="#2c6849">
+              </label>
+            </div>
+          </section>
+
+          <div class="settings-actions">
+            <button class="primary-button trial-submit" id="save-company-settings" type="submit">Save company details and designs</button>
+            <a class="secondary-button" href="company-test.html">Go to trial workspace</a>
+          </div>
+        </form>
+
+        <aside class="trial-panel settings-preview-panel" aria-labelledby="document-preview-heading">
+          <div class="trial-panel-heading"><div><span class="eyebrow">Live sample preview</span><h2 id="document-preview-heading">Document designs</h2></div></div>
+          <p class="trial-help">Sample names and amounts below are illustrative and are not saved as business transactions or payroll.</p>
+          <div class="settings-preview-tabs" role="group" aria-label="Choose a document preview">
+            <button class="secondary-button selected" type="button" data-preview="invoice">Invoice</button>
+            <button class="secondary-button" type="button" data-preview="payslip">Payslip</button>
+          </div>
+          <article class="print-document" id="invoice-preview" aria-label="Sample invoice preview"></article>
+          <article class="print-document" id="payslip-preview" aria-label="Sample payslip preview" hidden></article>
+          <button class="primary-button settings-print-button" id="print-document-preview" type="button">Print selected preview</button>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="marketing-footer"><span>Taproom Ledger <span class="footer-divider">·</span> Product preview</span><span>Not accounting, tax or payroll advice</span></footer>
+  </body>
+</html>

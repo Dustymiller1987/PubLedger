@@ -1,0 +1,114 @@
+{
+  "taxYear": "2026/27",
+  "effectiveFrom": "2026-04-06",
+  "effectiveTo": "2027-04-05",
+  "sources": {
+    "employerRates": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
+    "incomeTaxBands": "https://www.gov.uk/government/publications/rates-and-allowances-income-tax/income-tax-rates-and-allowances-current-and-past",
+    "scottishIncomeTax": "https://www.gov.uk/scottish-income-tax/how-it-works",
+    "minimumWage": "https://www.gov.uk/government/publications/minimum-wage-rates-for-2026",
+    "studentLoans": "https://www.gov.uk/guidance/rates-and-thresholds-for-employers-2026-to-2027",
+    "automaticEnrolment": "https://www.gov.uk/workplace-pensions/what-you-your-employer-and-the-government-pay",
+    "payslips": "https://www.gov.uk/payslips",
+    "holidayEntitlement": "https://www.gov.uk/holiday-entitlement-rights/calculate-leave-entitlement",
+    "holidayPay": "https://www.gov.uk/holiday-entitlement-rights/holiday-pay",
+    "tips": "https://www.gov.uk/tips-at-work/tips-and-tax"
+  },
+  "incomeTax": {
+    "standardPersonalAllowancePence": 1257000,
+    "personalAllowanceTaperStartsPence": 10000000,
+    "bandsByRegion": {
+      "restOfUk": [
+        { "widthPence": 3770000, "rateBasisPoints": 2000 },
+        { "widthPence": 8744000, "rateBasisPoints": 4000 },
+        { "widthPence": null, "rateBasisPoints": 4500 }
+      ],
+      "scotland": [
+        { "widthPence": 396700, "rateBasisPoints": 1900 },
+        { "widthPence": 1298900, "rateBasisPoints": 2000 },
+        { "widthPence": 1413600, "rateBasisPoints": 2100 },
+        { "widthPence": 3133800, "rateBasisPoints": 4200 },
+        { "widthPence": 5014000, "rateBasisPoints": 4500 },
+        { "widthPence": null, "rateBasisPoints": 4800 }
+      ]
+    }
+  },
+  "nationalInsurance": {
+    "thresholdsPence": {
+      "weekly": {
+        "lowerEarningsLimit": 12900,
+        "primaryThreshold": 24200,
+        "secondaryThreshold": 9600,
+        "freeportUpperSecondaryThreshold": 48100,
+        "investmentZoneUpperSecondaryThreshold": 48100,
+        "upperSecondaryThreshold": 96700,
+        "upperEarningsLimit": 96700
+      },
+      "monthly": {
+        "lowerEarningsLimit": 55900,
+        "primaryThreshold": 104800,
+        "secondaryThreshold": 41700,
+        "freeportUpperSecondaryThreshold": 208300,
+        "investmentZoneUpperSecondaryThreshold": 208300,
+        "upperSecondaryThreshold": 418900,
+        "upperEarningsLimit": 418900
+      },
+      "annual": {
+        "lowerEarningsLimit": 670800,
+        "primaryThreshold": 1257000,
+        "secondaryThreshold": 500000,
+        "freeportUpperSecondaryThreshold": 2500000,
+        "investmentZoneUpperSecondaryThreshold": 2500000,
+        "upperSecondaryThreshold": 5027000,
+        "upperEarningsLimit": 5027000
+      }
+    },
+    "categories": {
+      "A": { "employeeBands": [{ "from": "primaryThreshold", "to": "upperEarningsLimit", "rateBasisPoints": 800 }, { "from": "upperEarningsLimit", "to": null, "rateBasisPoints": 200 }], "employerThreshold": "secondaryThreshold" },
+      "B": { "employeeBands": [{ "from": "primaryThreshold", "to": "upperEarningsLimit", "rateBasisPoints": 185 }, { "from": "upperEarningsLimit", "to": null, "rateBasisPoints": 200 }], "employerThreshold": "secondaryThreshold" },
+      "C": { "employeeBands": [], "employerThreshold": "secondaryThreshold" },
+      "D": { "employeeBands": [{ "from": "primaryThreshold", "to": "upperEarningsLimit", "rateBasisPoints": 200 }, { "from": "upperEarningsLimit", "to": null, "rateBasisPoints": 200 }], "employerThreshold": "investmentZoneUpperSecondaryThreshold" },
+      "E": { "employeeBands": [{ "from": "primaryThreshold", "to": "upperEarningsLimit", "rateBasisPoints": 185 }, { "from": "upperEarningsLimit", "to": null, "rateBasisPoints": 200 }], "employerThreshold": "investmentZoneUpperSecondaryThreshold" },
+      "F": { "employeeBands": [{ "from": "primaryThreshold", "to": "upperEarningsLimit", "rateBasisPoints": 800 }, { "from": "upperEarningsLimit", "to": null, "rateBasisPoints": 200 }], "employerThreshold": "freeportUpperSecondaryThreshold" },
+      "H": { "employeeBands": [{ "from": "primaryThreshold", "to": "upperEarningsLimit", "rateBasisPoints": 800 }, { "from": "upperEarningsLimit", "to": null, "rateBasisPoints": 200 }], "employerThreshold": "upperSecondaryThreshold" },
+      "I": { "employeeBands": [{ "from": "primaryThreshold", "to": "upperEarningsLimit", "rateBasisPoints": 185 }, { "from": "upperEarningsLimit", "to": null, "rateBasisPoints": 200 }], "employerThreshold": "freeportUpperSecondaryThreshold" },
+      "J": { "employeeBands": [{ "from": "primaryThreshold", "to": "upperEarningsLimit", "rateBasisPoints": 200 }, { "from": "upperEarningsLimit", "to": null, "rateBasisPoints": 200 }], "employerThreshold": "secondaryThreshold" },
+      "K": { "employeeBands": [], "employerThreshold": "investmentZoneUpperSecondaryThreshold" },
+      "L": { "employeeBands": [{ "from": "primaryThreshold", "to": "upperEarningsLimit", "rateBasisPoints": 200 }, { "from": "upperEarningsLimit", "to": null, "rateBasisPoints": 200 }], "employerThreshold": "freeportUpperSecondaryThreshold" },
+      "M": { "employeeBands": [{ "from": "primaryThreshold", "to": "upperEarningsLimit", "rateBasisPoints": 800 }, { "from": "upperEarningsLimit", "to": null, "rateBasisPoints": 200 }], "employerThreshold": "upperSecondaryThreshold" },
+      "N": { "employeeBands": [{ "from": "primaryThreshold", "to": "upperEarningsLimit", "rateBasisPoints": 800 }, { "from": "upperEarningsLimit", "to": null, "rateBasisPoints": 200 }], "employerThreshold": "investmentZoneUpperSecondaryThreshold" },
+      "S": { "employeeBands": [], "employerThreshold": "freeportUpperSecondaryThreshold" },
+      "V": { "employeeBands": [{ "from": "primaryThreshold", "to": "upperEarningsLimit", "rateBasisPoints": 800 }, { "from": "upperEarningsLimit", "to": null, "rateBasisPoints": 200 }], "employerThreshold": "upperSecondaryThreshold" },
+      "Z": { "employeeBands": [{ "from": "primaryThreshold", "to": "upperEarningsLimit", "rateBasisPoints": 200 }, { "from": "upperEarningsLimit", "to": null, "rateBasisPoints": 200 }], "employerThreshold": "upperSecondaryThreshold" }
+    },
+    "employerRateBasisPoints": 1500
+  },
+  "minimumWagePencePerHour": {
+    "age21AndOver": 1271,
+    "age18To20": 1085,
+    "under18": 800,
+    "apprentice": 800
+  },
+  "studentLoans": {
+    "plans": {
+      "plan1": { "annualThresholdPence": 2690000, "monthlyThresholdPence": 224166, "weeklyThresholdPence": 51730, "rateBasisPoints": 900 },
+      "plan2": { "annualThresholdPence": 2938500, "monthlyThresholdPence": 244875, "weeklyThresholdPence": 56509, "rateBasisPoints": 900 },
+      "plan4": { "annualThresholdPence": 3379500, "monthlyThresholdPence": 281625, "weeklyThresholdPence": 64990, "rateBasisPoints": 900 },
+      "plan5": { "annualThresholdPence": 2500000, "monthlyThresholdPence": 208333, "weeklyThresholdPence": 48076, "rateBasisPoints": 900 },
+      "postgraduate": { "annualThresholdPence": 2100000, "monthlyThresholdPence": 175000, "weeklyThresholdPence": 40384, "rateBasisPoints": 600 }
+    },
+    "rounding": "deduction-rounded-down-to-whole-pound"
+  },
+  "automaticEnrolment": {
+    "qualifyingEarningsLowerPence": { "weekly": 52000, "monthly": 208000, "annual": 624000 },
+    "qualifyingEarningsUpperPence": { "weekly": 96700, "monthly": 418900, "annual": 5027000 },
+    "minimumEmployeeRateBasisPoints": 500,
+    "minimumEmployerRateBasisPoints": 300,
+    "minimumTotalRateBasisPoints": 800
+  },
+  "holiday": {
+    "irregularWorkerAccrualRateBasisPoints": 1207,
+    "averagePaidWeeks": 52,
+    "maximumLookbackWeeks": 104
+  }
+}
