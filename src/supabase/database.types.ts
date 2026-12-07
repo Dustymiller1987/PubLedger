@@ -100,6 +100,8 @@ type PortalShiftRow = {
   ends_at: string;
   break_minutes: number;
   actual_hours: number | null;
+  employee_reported_hours: number | null;
+  hours_submitted_at: string | null;
   published: boolean;
   created_by: string;
   created_at: string;
@@ -163,8 +165,8 @@ export interface Database {
       >;
       portal_shifts: Table<
         PortalShiftRow,
-        Omit<PortalShiftRow, "id" | "created_at"> &
-          Partial<Pick<PortalShiftRow, "id" | "created_at">>
+        Omit<PortalShiftRow, "id" | "created_at" | "employee_reported_hours" | "hours_submitted_at"> &
+          Partial<Pick<PortalShiftRow, "id" | "created_at" | "employee_reported_hours" | "hours_submitted_at">>
       >;
       portal_payslips: Table<
         PortalPayslipRow,
@@ -216,6 +218,13 @@ export interface Database {
       claim_employee_portal_access: {
         Args: Record<PropertyKey, never>;
         Returns: string;
+      };
+      submit_employee_hours: {
+        Args: {
+          p_shift_id: string;
+          p_actual_hours: number;
+        };
+        Returns: boolean;
       };
     };
     Enums: Record<string, never>;

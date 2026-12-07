@@ -1,6 +1,6 @@
 begin;
 
-select plan(19);
+select plan(25);
 
 insert into auth.users (
   id, instance_id, aud, role, email, encrypted_password,
@@ -103,8 +103,49 @@ select is(
 select is((select count(*)::integer from public.portal_employees), 1, 'employee sees only their own profile');
 select is((select count(*)::integer from public.portal_shifts), 1, 'employee sees only their own shifts');
 select is((select count(*)::integer from public.portal_payslips), 1, 'employee sees only their own published payslips');
+update public.portal_shifts
+   set actual_hours = 12
+ where employee_id = '11111111-1111-4111-8111-111111111111';
+select is(
+  (select actual_hours from public.portal_shifts where employee_id = '11111111-1111-4111-8111-111111111111'),
+  7.5::numeric,
+  'employee cannot directly change company-approved hours'
+);
+select is(
+  public.submit_employee_hours(
+    (select id from public.portal_shifts where employee_id = '11111111-1111-4111-8111-111111111111'),
+    8.5
+  ),
+  true,
+  'employee can submit worked hours for company review'
+);
+select is(
+  (select actual_hours from public.portal_shifts where employee_id = '11111111-1111-4111-8111-111111111111'),
+  7.5::numeric,
+  'employee report does not change company-approved hours'
+);
+select is(
+  (select employee_reported_hours from public.portal_shifts where employee_id = '11111111-1111-4111-8111-111111111111'),
+  8.5::numeric,
+  'employee report is stored separately from approved hours'
+);
 
 select set_config('request.jwt.claim.sub', '56565656-5656-4656-8656-565656565656', true);
+update public.portal_shifts
+   set actual_hours = employee_reported_hours,
+       employee_reported_hours = null,
+       hours_submitted_at = null
+ where employee_id = '11111111-1111-4111-8111-111111111111';
+select is(
+  (select actual_hours from public.portal_shifts where employee_id = '11111111-1111-4111-8111-111111111111'),
+  8.5::numeric,
+  'company can approve the employee-reported hours'
+);
+select is(
+  (select employee_reported_hours from public.portal_shifts where employee_id = '11111111-1111-4111-8111-111111111111'),
+  null::numeric,
+  'company approval clears the pending report'
+);
 update public.portal_employees
    set is_active = false
  where id = '11111111-1111-4111-8111-111111111111';

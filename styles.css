@@ -484,6 +484,18 @@ textarea.form-field { min-height: 70px; padding: 9px 10px; resize: vertical; }
 .portal-list-item small { grid-column: 1 / -1; color: #7b857d; font-size: 10px; }
 .portal-team-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 7px; }
 .portal-team-actions button { min-height: 30px; padding: 0 11px; font-size: 10px; }
+.portal-manager-rota { margin-bottom: 12px; }
+.portal-manager-rota h3,.portal-manager-payslips h3 { margin: 0; font-size: 14px; }
+.portal-rota-heading { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin-bottom: 12px; }
+.portal-rota-heading h2 { margin: 0; font-size: 16px; }
+.portal-rota-heading .form-label { display: grid; gap: 5px; font-size: 11px; }
+.portal-rota-heading .form-field { min-width: 175px; min-height: 36px; }
+.portal-rota-person { display: grid; gap: 8px; padding: 12px; background: #f8f9f7; border: 1px solid #edf0ea; border-radius: 7px; }
+.portal-rota-person h4 { margin: 0; font-size: 12px; }
+.portal-hours-pending { grid-column: 1 / -1; color: #8a692f; font-size: 10px; }
+.portal-hours-request { align-items: end; }
+.portal-hours-request .form-label { display: grid; gap: 5px; color: #536159; font-size: 10px; }
+.portal-hours-request .form-field { max-width: 150px; min-height: 32px; }
 .portal-empty { margin: 0; color: #778179; font-size: 11px; line-height: 1.6; }
 .portal-payslip { padding: 15px; border: 1px solid #e8ebe5; border-radius: 8px; }
 .portal-payslip-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }

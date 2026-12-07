@@ -63,7 +63,7 @@
         <section id="portal-manager" class="portal-manager" hidden>
           <div class="portal-heading-small">
             <span class="eyebrow">Manager tools</span>
-            <h2>Publish team information</h2>
+            <h2>Manage team, rota and payslips</h2>
             <p>Add employee records with their work email. Employees can create accounts using that verified email to access their own information.</p>
           </div>
           <label class="form-label" id="portal-pub-label" hidden>Company
@@ -83,7 +83,8 @@
               </div>
             </form>
             <form id="portal-shift-form" class="portal-form portal-panel">
-              <h3>Publish shift / record hours</h3>
+              <h3 id="portal-shift-form-heading">Publish shift / record hours</h3>
+              <input id="portal-shift-id" name="shiftId" type="hidden">
               <label class="form-label">Employee<select class="form-field" name="employeeId" required></select></label>
               <label class="form-label">Shift date<input class="form-field" name="shiftDate" type="date" required></label>
               <div class="trial-form-row">
@@ -92,12 +93,16 @@
               </div>
               <div class="trial-form-row">
                 <label class="form-label">Unpaid break (minutes)<input class="form-field" name="breakMinutes" type="number" min="0" max="720" step="1" value="0" required></label>
-                <label class="form-label">Hours actually worked<input class="form-field" name="actualHours" type="number" min="0" max="24" step="0.25" placeholder="Leave blank until worked"></label>
+                <label class="form-label">Company-approved hours<input class="form-field" name="actualHours" type="number" min="0" max="24" step="0.25" placeholder="Leave blank until approved"></label>
               </div>
-              <button class="primary-button" type="submit">Publish shift</button>
+              <div class="portal-team-actions">
+                <button id="portal-shift-submit" class="primary-button" type="submit">Publish shift</button>
+                <button id="portal-shift-cancel" class="secondary-button" type="button" hidden>Cancel edit</button>
+              </div>
             </form>
             <form id="portal-payslip-form" class="portal-form portal-panel">
-              <h3>Publish payslip summary</h3>
+              <h3 id="portal-payslip-form-heading">Publish payslip summary</h3>
+              <input id="portal-payslip-id" name="payslipId" type="hidden">
               <p class="trial-help">Enter figures from the approved payroll run. This publishes a secure online summary, not an HMRC submission or PDF.</p>
               <label class="form-label">Employee<select class="form-field" name="employeeId" required></select></label>
               <div class="trial-form-row">
@@ -114,9 +119,25 @@
                 <label class="form-label">Pension (£)<input class="form-field" name="pension" type="number" min="0" max="9999999" step="0.01" value="0" required></label>
                 <label class="form-label">Other deductions (£)<input class="form-field" name="other" type="number" min="0" max="9999999" step="0.01" value="0" required></label>
               </div>
-              <button class="primary-button" type="submit">Publish payslip</button>
+              <div class="portal-team-actions">
+                <button id="portal-payslip-submit" class="primary-button" type="submit">Publish payslip</button>
+                <button id="portal-payslip-cancel" class="secondary-button" type="button" hidden>Cancel edit</button>
+              </div>
             </form>
           </div>
+          <section class="portal-panel portal-manager-rota">
+            <div class="portal-rota-heading">
+              <div><h3>Full company rota</h3><p class="trial-help">Review every team member's shifts for the selected week and approve reported hours.</p></div>
+              <label class="form-label">Week of<input class="form-field" id="portal-rota-week" type="date"></label>
+            </div>
+            <p id="portal-rota-week-label" class="trial-help"></p>
+            <div id="portal-manager-rota" class="portal-list"></div>
+          </section>
+          <section id="portal-manager-payslips-panel" class="portal-panel portal-manager-payslips">
+            <h3>Published payslips</h3>
+            <p class="trial-help">Edit a published summary to correct it; employees will see the updated figures.</p>
+            <div id="portal-manager-payslips" class="portal-list"></div>
+          </section>
         </section>
         <section class="portal-summary-grid" aria-label="Hours summary">
           <article class="portal-summary"><span>Recorded hours · last 4 weeks</span><strong id="portal-hours-total">0.00</strong></article>
@@ -125,15 +146,24 @@
         </section>
         <div class="portal-content-grid">
           <section class="portal-panel" aria-labelledby="portal-rota-heading">
-            <h2 id="portal-rota-heading">Upcoming rota</h2>
+            <div class="portal-rota-heading">
+              <h2 id="portal-rota-heading">My rota for the week</h2>
+              <label class="form-label">Week of<input class="form-field" id="portal-employee-rota-week" type="date"></label>
+            </div>
+            <p id="portal-employee-rota-week-label" class="trial-help"></p>
             <div id="portal-rota-list" class="portal-list"></div>
           </section>
           <section class="portal-panel" aria-labelledby="portal-hours-heading">
             <h2 id="portal-hours-heading">Hours worked</h2>
-            <p class="trial-help">Only hours recorded by your manager are included.</p>
+            <p class="trial-help">Company-approved hours count as recorded. You can submit a correction for your company to review.</p>
             <div id="portal-hours-list" class="portal-list"></div>
           </section>
         </div>
+        <section class="portal-panel" aria-labelledby="portal-past-rota-heading">
+          <h2 id="portal-past-rota-heading">My past rota</h2>
+          <p class="trial-help">Only your own past shifts are shown here.</p>
+          <div id="portal-past-rota-list" class="portal-list"></div>
+        </section>
         <section class="portal-panel">
           <h2>My payslips</h2>
           <div id="portal-payslip-list" class="portal-list"></div>
