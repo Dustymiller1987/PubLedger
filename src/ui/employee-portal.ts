@@ -209,6 +209,28 @@ function configurePubPicker(): void {
   selectedPubId = managerPubs[0]?.id ?? null;
 }
 
+function resetEmployeeForm(): void {
+  const form = requiredElement<HTMLFormElement>("#portal-employee-form");
+  form.reset();
+  requiredElement<HTMLInputElement>("#portal-employee-id").value = "";
+  requiredElement<HTMLElement>("#portal-employee-form-heading").textContent = "Add employee";
+  requiredElement<HTMLButtonElement>("#portal-employee-submit").textContent = "Add employee";
+  requiredElement<HTMLButtonElement>("#portal-employee-cancel").hidden = true;
+}
+
+function editEmployee(person: PortalEmployeeRow): void {
+  requiredElement<HTMLInputElement>("#portal-employee-id").value = person.id;
+  requiredElement<HTMLInputElement>('#portal-employee-form input[name="fullName"]').value = person.full_name;
+  requiredElement<HTMLInputElement>('#portal-employee-form input[name="workEmail"]').value = person.work_email;
+  requiredElement<HTMLInputElement>('#portal-employee-form input[name="jobTitle"]').value = person.job_title;
+  requiredElement<HTMLInputElement>('#portal-employee-form input[name="employeeReference"]').value =
+    person.employee_reference;
+  requiredElement<HTMLElement>("#portal-employee-form-heading").textContent = "Edit employee";
+  requiredElement<HTMLButtonElement>("#portal-employee-submit").textContent = "Save changes";
+  requiredElement<HTMLButtonElement>("#portal-employee-cancel").hidden = false;
+  requiredElement<HTMLFormElement>("#portal-employee-form").scrollIntoView({ behavior: "smooth" });
+}
+
 async function loadManagerData(): Promise<void> {
   if (!selectedPubId || !supabase || !managerPubs.length) return;
   const { data, error } = await supabase
@@ -228,21 +250,71 @@ async function loadManagerData(): Promise<void> {
         <article class="portal-list-item">
           <strong>${escapeHtml(person.full_name)}</strong>
           <span>${escapeHtml(person.job_title || "Team member")} · ${escapeHtml(person.work_email)}</span>
-          <small>${person.auth_user_id ? "Account linked" : "Waiting for verified account signup"}</small>
+          <small>${person.is_active
+            ? person.auth_user_id ? "Active · account linked" : "Active · waiting for verified account signup"
+            : "Archived · portal access disabled"}${person.employee_reference
+              ? ` · Ref ${escapeHtml(person.employee_reference)}`
+              : ""}</small>
+          <div class="portal-team-actions">
+            <button class="secondary-button" type="button" data-employee-action="edit" data-employee-id="${escapeHtml(person.id)}">Edit</button>
+            <button class="secondary-button" type="button" data-employee-action="${person.is_active ? "archive" : "restore"}" data-employee-id="${escapeHtml(person.id)}">${person.is_active ? "Archive" : "Restore access"}</button>
+          </div>
         </article>`).join("")
     : `<p class="portal-empty">Add an employee to start publishing shifts and payslips.</p>`;
 }
 
 function updateEmployeeSelects(): void {
-  const options = team.map((person) =>
+  const activeEmployees = team.filter((person) => person.is_active);
+  const options = activeEmployees.map((person) =>
     `<option value="${escapeHtml(person.id)}">${escapeHtml(person.full_name)}</option>`
   ).join("");
   document.querySelectorAll<HTMLSelectElement>(
     "#portal-shift-form select[name=employeeId], #portal-payslip-form select[name=employeeId]",
   ).forEach((select) => {
-    select.innerHTML = options || `<option value="">Add an employee first</option>`;
-    select.disabled = !team.length;
+    select.innerHTML = options || `<option value="">Add or restore an employee first</option>`;
+    select.disabled = !activeEmployees.length;
   });
+}
+
+async function handleTeamAction(event: MouseEvent): Promise<void> {
+  const target = event.target;
+  if (!(target instanceof Element)) return;
+  const button = target.closest<HTMLButtonElement>("button[data-employee-action]");
+  const employeeId = button?.dataset.employeeId;
+  const action = button?.dataset.employeeAction;
+  if (!button || !employeeId || !selectedPubId || !supabase) return;
+  const person = team.find((member) => member.id === employeeId);
+  if (!person) {
+    setStatus("That employee is no longer in the selected company. Refresh the team list and try again.", true);
+    return;
+  }
+  if (action === "edit") {
+    editEmployee(person);
+    return;
+  }
+  if (action !== "archive" && action !== "restore") return;
+  if (action === "archive" && !window.confirm(
+    `Archive ${person.full_name}? They will lose portal access, but their shift and payslip history will be kept.`,
+  )) return;
+
+  button.disabled = true;
+  try {
+    const isActive = action === "restore";
+    const { error } = await supabase
+      .from("portal_employees")
+      .update({ is_active: isActive })
+      .eq("pub_id", selectedPubId)
+      .eq("id", person.id);
+    if (error) throw error;
+    await loadManagerData();
+    setStatus(isActive
+      ? "Employee restored. Their portal access is active again."
+      : "Employee archived. Portal access is disabled and their history has been kept.");
+  } catch (error) {
+    setStatus(errorMessage(error, "The employee status could not be changed."), true);
+  } finally {
+    button.disabled = false;
+  }
 }
 
 function errorMessage(error: unknown, fallback: string): string {
@@ -305,16 +377,43 @@ async function handleSubmit(event: SubmitEvent): Promise<void> {
     }
     if (!currentUser || !selectedPubId) throw new Error("Manager access to a company is required.");
     if (form.id === "portal-employee-form") {
-      const { error } = await supabase.from("portal_employees").insert({
-        pub_id: selectedPubId,
+      const employeeId = text(data, "employeeId");
+      const workEmail = text(data, "workEmail").toLowerCase();
+      const employeeDetails = {
         full_name: text(data, "fullName"),
-        work_email: text(data, "workEmail").toLowerCase(),
+        work_email: workEmail,
         job_title: text(data, "jobTitle"),
         employee_reference: text(data, "employeeReference"),
+      };
+      if (employeeId) {
+        const person = team.find((member) => member.id === employeeId);
+        if (!person || person.pub_id !== selectedPubId) {
+          throw new Error("That employee is no longer in the selected company. Refresh the team list and try again.");
+        }
+        const emailChanged = person.work_email.trim().toLowerCase() !== workEmail;
+        const { error } = await supabase
+          .from("portal_employees")
+          .update({
+            ...employeeDetails,
+            ...(emailChanged ? { auth_user_id: null } : {}),
+          })
+          .eq("pub_id", selectedPubId)
+          .eq("id", employeeId);
+        if (error) throw error;
+        resetEmployeeForm();
+        await loadManagerData();
+        setStatus(emailChanged
+          ? "Employee details updated. Their account was unlinked because the work email changed; they must confirm the new address to regain access."
+          : "Employee details updated.");
+        return;
+      }
+      const { error } = await supabase.from("portal_employees").insert({
+        pub_id: selectedPubId,
+        ...employeeDetails,
         created_by: currentUser.id,
       });
       if (error) throw error;
-      form.reset();
+      resetEmployeeForm();
       await loadManagerData();
       setStatus("Employee added. Ask them to create an account using that verified work email.");
       return;
@@ -380,8 +479,14 @@ if (!supabase) {
   });
 } else {
   document.addEventListener("submit", (event) => void handleSubmit(event));
+  requiredElement<HTMLElement>("#portal-manager-employees").addEventListener(
+    "click",
+    (event) => void handleTeamAction(event),
+  );
+  requiredElement<HTMLButtonElement>("#portal-employee-cancel").addEventListener("click", resetEmployeeForm);
   requiredElement<HTMLSelectElement>("#portal-pub-select").addEventListener("change", async (event) => {
     selectedPubId = (event.currentTarget as HTMLSelectElement).value;
+    resetEmployeeForm();
     await loadManagerData();
   });
   signOutButton.addEventListener("click", async () => {

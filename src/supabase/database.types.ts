@@ -86,6 +86,7 @@ type PortalEmployeeRow = {
   work_email: string;
   job_title: string;
   employee_reference: string;
+  is_active: boolean;
   created_by: string;
   created_at: string;
 };
@@ -157,8 +158,8 @@ export interface Database {
       >;
       portal_employees: Table<
         PortalEmployeeRow,
-        Omit<PortalEmployeeRow, "id" | "auth_user_id" | "created_at"> &
-          Partial<Pick<PortalEmployeeRow, "id" | "auth_user_id" | "created_at">>
+        Omit<PortalEmployeeRow, "id" | "auth_user_id" | "created_at" | "is_active"> &
+          Partial<Pick<PortalEmployeeRow, "id" | "auth_user_id" | "created_at" | "is_active">>
       >;
       portal_shifts: Table<
         PortalShiftRow,

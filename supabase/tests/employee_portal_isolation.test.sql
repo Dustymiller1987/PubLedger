@@ -1,6 +1,6 @@
 begin;
 
-select plan(13);
+select plan(19);
 
 insert into auth.users (
   id, instance_id, aud, role, email, encrypted_password,
@@ -105,9 +105,26 @@ select is((select count(*)::integer from public.portal_shifts), 1, 'employee see
 select is((select count(*)::integer from public.portal_payslips), 1, 'employee sees only their own published payslips');
 
 select set_config('request.jwt.claim.sub', '56565656-5656-4656-8656-565656565656', true);
+update public.portal_employees
+   set is_active = false
+ where id = '11111111-1111-4111-8111-111111111111';
 select is((select count(*)::integer from public.portal_employees), 1, 'manager sees staff in their own pub');
 select is((select count(*)::integer from public.portal_shifts), 1, 'manager sees shifts in their own pub');
 select is((select count(*)::integer from public.portal_payslips), 1, 'manager sees payslips in their own pub');
+
+select set_config('request.jwt.claim.sub', '90909090-9090-4090-8090-909090909090', true);
+select is((select count(*)::integer from public.portal_employees), 0, 'archived employee cannot see their profile');
+select is((select count(*)::integer from public.portal_shifts), 0, 'archived employee cannot see their shifts');
+select is((select count(*)::integer from public.portal_payslips), 0, 'archived employee cannot see their payslips');
+
+select set_config('request.jwt.claim.sub', '56565656-5656-4656-8656-565656565656', true);
+update public.portal_employees
+   set is_active = true
+ where id = '11111111-1111-4111-8111-111111111111';
+select set_config('request.jwt.claim.sub', '90909090-9090-4090-8090-909090909090', true);
+select is((select count(*)::integer from public.portal_employees), 1, 'restored employee can see their profile');
+select is((select count(*)::integer from public.portal_shifts), 1, 'restored employee can see retained shifts');
+select is((select count(*)::integer from public.portal_payslips), 1, 'restored employee can see retained payslips');
 
 select set_config('request.jwt.claim.sub', '78787878-7878-4878-8878-787878787878', true);
 select is((select count(*)::integer from public.portal_employees), 1, 'second manager cannot see first pub staff');

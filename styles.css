@@ -482,6 +482,8 @@ textarea.form-field { min-height: 70px; padding: 9px 10px; resize: vertical; }
 .portal-list-item strong { font-size: 12px; }
 .portal-list-item span { color: #4d5a50; font-size: 11px; }
 .portal-list-item small { grid-column: 1 / -1; color: #7b857d; font-size: 10px; }
+.portal-team-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 7px; }
+.portal-team-actions button { min-height: 30px; padding: 0 11px; font-size: 10px; }
 .portal-empty { margin: 0; color: #778179; font-size: 11px; line-height: 1.6; }
 .portal-payslip { padding: 15px; border: 1px solid #e8ebe5; border-radius: 8px; }
 .portal-payslip-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }

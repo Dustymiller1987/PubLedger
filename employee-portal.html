@@ -71,12 +71,16 @@
           </label>
           <div class="portal-admin-grid">
             <form id="portal-employee-form" class="portal-form portal-panel">
-              <h3>Add employee</h3>
+              <h3 id="portal-employee-form-heading">Add employee</h3>
+              <input id="portal-employee-id" name="employeeId" type="hidden">
               <label class="form-label">Full name<input class="form-field" name="fullName" maxlength="160" required></label>
               <label class="form-label">Work email<input class="form-field" name="workEmail" type="email" maxlength="254" required></label>
               <label class="form-label">Job title<input class="form-field" name="jobTitle" maxlength="120"></label>
               <label class="form-label">Employee reference<input class="form-field" name="employeeReference" maxlength="80"></label>
-              <button class="primary-button" type="submit">Add employee</button>
+              <div class="portal-team-actions">
+                <button id="portal-employee-submit" class="primary-button" type="submit">Add employee</button>
+                <button id="portal-employee-cancel" class="secondary-button" type="button" hidden>Cancel edit</button>
+              </div>
             </form>
             <form id="portal-shift-form" class="portal-form portal-panel">
               <h3>Publish shift / record hours</h3>
@@ -136,6 +140,7 @@
         </section>
         <section id="portal-manager-employees-panel" class="portal-panel" hidden>
           <h2>Team</h2>
+          <p class="trial-help">Edit staff details, or archive an employee to disable portal access while keeping their shift and payslip history.</p>
           <div id="portal-manager-employees" class="portal-list"></div>
         </section>
       </section>
